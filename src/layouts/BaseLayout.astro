@@ -1,0 +1,45 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Icon from '../components/Icon.astro';
+import Panel from '../components/Panel.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { AUTHOR, SITE_TITLE } from '../consts';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  /** Breadcrumb label shown in the top bar. */
+  crumb?: string;
+}
+const { title, description, image, crumb } = Astro.props;
+---
+<html lang="en">
+  <head><BaseHead title={title} description={description} image={image} /></head>
+  <body>
+    <Sidebar />
+    <div class="overlay" id="overlay"></div>
+    <div class="page">
+      <header class="topbar">
+        <button id="menu-toggle" type="button" aria-label="Open menu"><Icon name="menu" /></button>
+        <nav class="breadcrumb">
+          {crumb ? <><a href="/">Home</a><span>/</span><span>{crumb}</span></> : <span>Home</span>}
+        </nav>
+        <span class="topbar-title">{crumb ?? SITE_TITLE}</span>
+      </header>
+      <div class="columns">
+        <main><slot /></main>
+        <Panel><slot name="panel" /></Panel>
+      </div>
+      <footer class="footer">
+        © {new Date().getFullYear()} {AUTHOR}. Built with <a href="https://astro.build">Astro</a>.
+      </footer>
+    </div>
+    <script>
+      const toggle = () => document.body.classList.toggle('sidebar-open');
+      document.getElementById('menu-toggle')?.addEventListener('click', toggle);
+      document.getElementById('overlay')?.addEventListener('click', toggle);
+    </script>
+  </body>
+</html>

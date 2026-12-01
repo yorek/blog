@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR } from '../consts';
+---
+<BaseLayout title="About" description={`About ${AUTHOR}`} crumb="About">
+  <article class="post">
+    <h1>About</h1>
+    <div class="prose">
+      <p>Hi, I'm {AUTHOR}. This is where I write about data, databases and AI.</p>
+      <p>Edit <code>src/pages/about.astro</code> to tell your story.</p>
+    </div>
+  </article>
+</BaseLayout>

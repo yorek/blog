@@ -1,0 +1,65 @@
+# ---------- Build output and caches ----------
+dist/
+.astro/
+.cache/
+.vite/
+.netlify/
+.vercel/
+coverage/
+*.tsbuildinfo
+
+# ---------- Dependencies ----------
+node_modules/
+.pnpm-store/
+.yarn/
+.npm/
+
+# ---------- Logs ----------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Secrets and credentials ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.pat
+*.token
+*secret*
+*credential*
+.npmrc
+.netrc
+id_rsa*
+id_ed25519*
+
+# ---------- Personal / private content ----------
+# Put notes, unpublished drafts or personal files here; they are never committed.
+private/
+drafts-private/
+*.private.md
+*.local.*
+
+# ---------- Editors and IDEs ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+*.swp
+*.swo
+*~
+
+# ---------- OS files ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, groupByTag, tagSlug } from '../../lib/posts';
+const tags = groupByTag(await getPosts());
+---
+<BaseLayout title="Tags" description="All tags" crumb="Tags">
+  <h1 class="page-title">Tags</h1>
+  <div class="tag-cloud big">
+    {tags.map(([t, ps]) => <a class="tag" href={`/tags/${tagSlug(t)}/`}>{t}<span class="count">{ps.length}</span></a>)}
+  </div>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import PostCard from '../components/PostCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPosts, type Post } from '../lib/posts';
+
+// Home page with the post list: / then /2/, /3/, ...
+export const getStaticPaths = (async ({ paginate }) => paginate(await getPosts(), { pageSize: 10 })) satisfies GetStaticPaths;
+interface Props { page: Page<Post> }
+const { page } = Astro.props;
+---
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} crumb={page.currentPage > 1 ? `Page ${page.currentPage}` : undefined}>
+  <div class="post-list">
+    {page.data.map((post) => <PostCard post={post} />)}
+  </div>
+  {page.lastPage > 1 && (
+    <nav class="pager">
+      {page.url.prev ? <a href={page.url.prev}>← Newer</a> : <span />}
+      <span>{page.currentPage} / {page.lastPage}</span>
+      {page.url.next ? <a href={page.url.next}>Older →</a> : <span />}
+    </nav>
+  )}
+</BaseLayout>

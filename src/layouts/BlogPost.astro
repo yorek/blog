@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import FormattedDate from '../components/FormattedDate.astro';
+import Icon from '../components/Icon.astro';
+import { type Post, readingTime, tagSlug } from '../lib/posts';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props { post: Post; prev?: Post; next?: Post; headings: { depth: number; slug: string; text: string }[] }
+const { post, prev, next, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags } = post.data;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<BaseLayout title={title} description={description} image={heroImage} crumb="Post">
+  <article class="post">
+    <h1>{title}</h1>
+    <div class="meta">
+      <span><Icon name="calendar" size={14} /><FormattedDate date={pubDate} /></span>
+      {updatedDate && <span>Updated <FormattedDate date={updatedDate} /></span>}
+      <span><Icon name="clock" size={14} />{readingTime(post.body)} min read</span>
+    </div>
+    {heroImage && <Image class="hero" width={1020} height={510} src={heroImage} alt="" />}
+    <div class="prose"><slot /></div>
+    {tags.length > 0 && (
+      <div class="post-tags">
+        {tags.map((t) => <a class="tag" href={`/tags/${tagSlug(t)}/`}>{t}</a>)}
+      </div>
+    )}
+    <nav class="post-nav">
+      {next ? <a href={`/blog/${next.id}/`}><small><Icon name="left" size={14} />Newer</small>{next.data.title}</a> : <span />}
+      {prev ? <a href={`/blog/${prev.id}/`} class="older"><small>Older<Icon name="right" size={14} /></small>{prev.data.title}</a> : <span />}
+    </nav>
+  </article>
+  {toc.length > 1 && (
+    <section slot="panel" class="toc">
+      <h2>Contents</h2>
+      <ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </section>
+  )}
+</BaseLayout>

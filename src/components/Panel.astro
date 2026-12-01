@@ -1,0 +1,24 @@
+---
+import { getPosts, groupByTag, tagSlug } from '../lib/posts';
+
+const posts = await getPosts();
+const recent = posts.slice(0, 5);
+const tags = groupByTag(posts).slice(0, 12);
+---
+<aside class="panel">
+  <section>
+    <h2>Recent posts</h2>
+    <ul class="recent">
+      {recent.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+    </ul>
+  </section>
+  {tags.length > 0 && (
+    <section>
+      <h2>Trending tags</h2>
+      <div class="tag-cloud">
+        {tags.map(([t]) => <a class="tag" href={`/tags/${tagSlug(t)}/`}>{t}</a>)}
+      </div>
+    </section>
+  )}
+  <slot />
+</aside>
