@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Snowflake SQL syntax highlighting
+
+Whenever `src/lib/snowflake-sql.mjs` changes, run `npm test` and make sure the Snowflake SQL highlighting regression tests pass.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

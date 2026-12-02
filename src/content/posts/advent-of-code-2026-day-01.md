@@ -38,7 +38,7 @@ The `-c` option means that I'm using a connection named `TRIAL`, which points to
 
 Then, in Snowflake, I took a look at the file content. Snowflake can query a staged file directly, without loading it first. All you need is a file format. Since I just want each line as-is, I created a CSV file format with no field delimiter, so that every line becomes a single column:
 
-```sql
+```snowflake-sql
 USE WAREHOUSE COMPUTE_WH;
 USE DATABASE AdventOfCode;
 
@@ -59,7 +59,7 @@ ORDER BY row_num;
 
 With that set, now I can use the powerful `COPY INTO` command to move the data from the file into a table:
 
-```sql
+```snowflake-sql
 CREATE OR REPLACE TABLE DAY01.INPUT (row_num INT, id NUMBER);
 
 COPY INTO DAY01.INPUT (row_num, id)
@@ -76,7 +76,7 @@ That's it, super easy. We're now ready for the challenge!
 
 The first part asks for the product of the three most common items in the list. If you are familiar with relational databases, "most common" should immediately sound like a `GROUP BY`:
 
-```sql
+```snowflake-sql
 SELECT id, COUNT(*) AS c
 FROM DAY01.INPUT
 GROUP BY id
@@ -87,7 +87,7 @@ Then take the top three with `LIMIT 3`, multiply them, and we are done. Easy, ri
 
 In Snowflake, in fact, I can use `ACCUMULATE`, which lets you define *any* aggregate right in SQL using lambdas. I wrote about it [here](https://medium.com/snowflake/accumulate-any-aggregate-you-can-imagine-in-pure-sql-f5edbd36d7a1), and the Day 1 puzzle is the perfect occasion to use it:
 
-```sql
+```snowflake-sql
 WITH cte AS (
     SELECT id, COUNT(*) AS c
     FROM DAY01.INPUT
@@ -120,7 +120,7 @@ Part 1, done.
 
 Part two asks for the same product, but over the three *least* common items. That only requires flipping the direction of the `ORDER BY`:
 
-```sql
+```snowflake-sql
 WITH cte AS (
     SELECT id, COUNT(*) AS c
     FROM DAY01.INPUT
