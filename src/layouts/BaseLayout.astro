@@ -14,6 +14,7 @@ interface Props {
   crumb?: string;
 }
 const { title, description, image, crumb } = Astro.props;
+const buildDate = new Date();
 const goatcounterPath = `/post${Astro.url.pathname.replace(/^\/post/, '')}`;
 ---
 <html lang="en">
@@ -37,9 +38,22 @@ const goatcounterPath = `/post${Astro.url.pathname.replace(/^\/post/, '')}`;
         <Panel><slot name="panel" /></Panel>
       </div>
       <footer class="footer">
-        © {new Date().getFullYear()} {AUTHOR}. Built with <a href="https://astro.build">Astro</a>.
+        © {new Date().getFullYear()} {AUTHOR}. Built with <a href="https://astro.build">Astro</a>.<br />
+        Last updated <time id="last-updated" datetime={buildDate.toISOString()}>{new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(buildDate)}</time>
       </footer>
     </div>
+    <script>
+      const lastUpdatedElement = document.getElementById('last-updated');
+      const lastModified = new Date(document.lastModified);
+
+      if (lastUpdatedElement && Number.isFinite(lastModified.getTime())) {
+        lastUpdatedElement.setAttribute('datetime', lastModified.toISOString());
+        lastUpdatedElement.textContent = new Intl.DateTimeFormat('en-US', {
+          dateStyle: 'long',
+          timeStyle: 'short',
+        }).format(lastModified);
+      }
+    </script>
     <script>
       const toggle = () => document.body.classList.toggle('sidebar-open');
       document.getElementById('menu-toggle')?.addEventListener('click', toggle);
