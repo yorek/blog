@@ -12,6 +12,6 @@ const { tag, posts } = Astro.props;
 <BaseLayout title={`Tag: ${tag}`} description={`Posts tagged ${tag}`} crumb="Tags">
   <h1 class="page-title">{tag} <span class="count">{posts.length}</span></h1>
   <ul class="timeline">
-    {posts.map((p) => <li><FormattedDate date={p.data.pubDate} /><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+    {posts.map((p) => <li><FormattedDate date={p.data.pubDate} /><a href={`/post/${p.id}/`}>{p.data.title}</a></li>)}
   </ul>
 </BaseLayout>

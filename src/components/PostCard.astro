@@ -8,7 +8,7 @@ interface Props { post: Post }
 const { post } = Astro.props;
 ---
 <article class="card">
-  <a href={`/blog/${post.id}/`} class="card-link">
+  <a href={`/post/${post.id}/`} class="card-link">
     <h2>{post.data.title}</h2>
     <p>{post.data.description}</p>
     <div class="meta">

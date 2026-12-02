@@ -14,7 +14,7 @@ interface Props {
   crumb?: string;
 }
 const { title, description, image, crumb } = Astro.props;
-const goatcounterPath = `/blog${Astro.url.pathname.replace(/^\/blog/, '')}`;
+const goatcounterPath = `/post${Astro.url.pathname.replace(/^\/post/, '')}`;
 ---
 <html lang="en">
   <head>

@@ -12,7 +12,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: '2
     <section class="year">
       <h2>{year}</h2>
       <ul class="timeline">
-        {ps.map((p) => <li><time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+        {ps.map((p) => <li><time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time><a href={`/post/${p.id}/`}>{p.data.title}</a></li>)}
       </ul>
     </section>
   ))}

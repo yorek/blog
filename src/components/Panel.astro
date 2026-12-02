@@ -9,7 +9,7 @@ const tags = groupByTag(posts).slice(0, 12);
   <section>
     <h2>Recent posts</h2>
     <ul class="recent">
-      {recent.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+      {recent.map((p) => <li><a href={`/post/${p.id}/`}>{p.data.title}</a></li>)}
     </ul>
   </section>
   {tags.length > 0 && (
