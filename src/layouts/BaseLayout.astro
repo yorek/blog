@@ -14,16 +14,12 @@ interface Props {
   crumb?: string;
 }
 const { title, description, image, crumb } = Astro.props;
+const goatcounterPath = `/blog${Astro.url.pathname.replace(/^\/blog/, '')}`;
 ---
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} image={image} />
-    <script
-      data-goatcounter="https://davidemauri.goatcounter.com/count"
-      data-goatcounter-settings={JSON.stringify({ path: `/blog${Astro.url.pathname.replace(/^\/blog/, '')}` })}
-      async
-      src="//zgo.at/count.js"
-    ></script>
+    <Fragment set:html={`<script data-goatcounter="https://davidemauri.goatcounter.com/count" data-goatcounter-settings='{"path":"${goatcounterPath}"}' async src="//zgo.at/count.js"></script>`} />
   </head>
   <body>
     <Sidebar />
