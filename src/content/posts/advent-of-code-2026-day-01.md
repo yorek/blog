@@ -6,7 +6,7 @@ tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-01.jpg'
 ---
 
-The Advent of Code 2026 has started. This year I decided to solve the challenges (time permitting, as December is always a crazy month) using **Snowflake**.
+The [Advent of Code](https://adventofcode.com/) 2026 has started. This year I decided to solve the challenges (time permitting, as December is always a crazy month) using **Snowflake**.
 
 If you have been following me for a while, you know that back in 2022 I did the same with T-SQL and Azure SQL. A lot has changed since then: this year I joined Snowflake, and in my new role I work on the SQL language itself. Doing the Advent of Code is a great excuse to get closer to the technology, play with it every day, and find out what works well and what could be improved.
 
