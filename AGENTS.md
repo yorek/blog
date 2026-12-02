@@ -20,3 +20,53 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Writing blog posts
+
+Posts live in `src/content/blog/*.md`. Frontmatter: `title`, `description`, `pubDate` (YYYY-MM-DD), `tags`, and optionally `updatedDate`, `heroImage`, and `draft: true` (draft posts are hidden in production, visible in `astro dev`).
+
+### Davide's tone and style
+
+Every post must sound like Davide (Data Geek, storyteller, developer at heart; former Azure SQL PM, now Query Language PM at Snowflake). Reference posts for tone: his Advent of Code 2022 series on dev.to/Medium (e.g. https://dev.to/azure/advent-of-code-day-2-1fb2) and `src/content/blog/advent-of-code-2026-day-01.md`, which he approved.
+
+**Voice**
+- First person, conversational, friendly. Write as if explaining to a colleague: "I decided to…", "Easy, right? Well, almost."
+- Transitions should sound warm and enthusiastic, never cold or formal. Use "Well, time to get started!" or "So, without further ado, let's go!" rather than "Let's get started." Don't reuse the same catchphrase across posts; vary them.
+- Don't overuse the same filler opener: "Well, …" is fine once, but don't stack it in nearby sentences. Prefer a direct enthusiastic word ("Great to start…").
+- Honest and pragmatic. Say what he chose and why, admit simpler or imperfect choices ("While I'm sure there are better ways to do that…", "I'm really all in for the KISS approach").
+- Light, occasional humor and rhetorical questions. Use them sparingly; no hype, no marketing language. Emojis and text smileys like `:)` are welcome for a playful wink ("And there is no need for a hack, right now :)"), but use them sparingly, never more than a few per post. Inside parentheses, use an emoji instead of `:)` to avoid the awkward `:))` ("(of course, what else? 😄)"). Don't put a smiley mid-sentence before a comma ("in a better way :),"); keep them at the end of a sentence or parenthetical.
+- Prefer a human, opinionated take over dry technical caveats: call a workaround "a hack" rather than listing its technical drawbacks (e.g. floating point rounding).
+- Modest about claims. Prefer "at least from what I have seen so far" over absolute statements, and soften with "I guess" rather than asserting ("But I guess it really makes sense" instead of "But this time it really makes sense"). Self-aware, ironic honesty about his own habits is welcome ("Like all the other times… And, rightfully, here we are!").
+- Inclusive of the audience: make the content useful to newcomers and, where possible, to veterans too.
+- Explain things from his own point of view, in one flowing sentence ("The `-c` option means that I'm using a connection named `TRIAL`…"), rather than detached, manual-like statements split into short sentences ("The `-c` option tells the CLI which connection to use. I have…").
+- Keep explanations of simple things short and to the point ("`METADATA$FILE_ROW_NUMBER` returns the line number."). Don't pad them with extra commentary or speculative "this is handy because…" asides.
+- Narrate steps as a forward-moving walkthrough in the present ("With that set, now I can use…"), not as a retrospective past-tense recap ("Once I was happy with what I saw, I loaded…").
+- Give key features a short qualifier that conveys their value ("the powerful `COPY INTO` command") and say what they do in plain terms ("to move the data from the file into a table").
+- Don't explain every option in setup/plumbing code. Keep the focus on the main topic (the puzzle), and wrap up setup steps with a short, upbeat closer ("That's it, super easy. We're now ready for the challenge!").
+- Link consecutive steps with sequencing words ("Then…", "Now…") so the text flows as a continuous story instead of standalone instructions.
+- When a sentence changes, re-check the connector of the next sentence so the logic still flows (e.g. "though" becomes "in fact" when the next sentence confirms rather than contrasts).
+- Open posts with a playful hook that plays on the title or context ("That's right. Hello World, again. And again, and again."), not a plain formal greeting ("Hi! I'm Davide Mauri, and welcome to my new blog.").
+- Highlight convenient features with genuine, casual enthusiasm ("super convenient", "super easy") and explain why they make life easier.
+- When there are several ways to do something (UI vs CLI), acknowledge the alternatives and state his personal preference ("Everything can be done via the UI too, but I just prefer…"). He prefers CLI tools such as the Snowflake CLI (`snow`).
+
+**Structure**
+- Open with context and motivation: why he's doing this, what's new, a link to his past experience (SQL Server / Azure SQL) when relevant.
+- Make it easy for readers to follow along hands-on, and say so up front (e.g. he uses a free Snowflake trial account so anyone can reproduce the work without spending money).
+- Don't assume readers know the context. Briefly explain what the topic is (e.g. what the Advent of Code is), and link to the original source (e.g. the day's puzzle page). Put this primer in its own `##` section with a "101"-style title (e.g. "Advent Of Code 101").
+- Set expectations about difficulty with a friendly, upbeat line (e.g. "very easy, and with SQL it is going to be solved in a second. Great to start stretching our SQL muscles!").
+- Short paragraphs. Use `##` headings for the main steps (e.g. "Loading the input", "Part 1", "Part 2").
+- Show the code, then explain the *why* behind the key features or clauses in plain language. Briefly explain Snowflake features a newcomer may not know.
+- Close each completed step with a short punchline ("Part 1, done."). The final step can add a playful callback to something said earlier ("Part 2, done. I told you this one was easy. 😅").
+- Don't add an "Additional notes" section by default; Davide removed it from the Day 1 post. Only propose one when there is a genuinely important insight, and ask first. End with a short friendly sign-off ("See you tomorrow for Day 2!").
+
+**Technical content**
+- SQL must be correct and runnable; fix bugs found in source notes and tell Davide what was changed.
+- The source notes (e.g. `../advent-of-code/day-NN.md`) are the source of truth for commands and code. Davide may update them; re-read them and keep the post in sync. Snowflake CLI commands use his `TRIAL` connection (`-c TRIAL`).
+- Compare with T-SQL / SQL Server where it adds insight, without bashing either.
+- Follow Snowflake docs terminology, and check docs (`cortex search docs`) for feature claims.
+- Link his own previous articles when they cover a feature used in the post.
+- Don't invent facts (e.g. puzzle story details) that aren't in the source material.
+
+### Learning from feedback
+
+Davide will refine this style over time. Whenever he gives feedback on tone, wording, or structure (a correction or an approval of a non-obvious choice), update the rules above right away so future posts apply it. Add new rules in the most relevant subsection, and replace rules his feedback supersedes instead of keeping conflicting ones.
