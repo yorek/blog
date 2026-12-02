@@ -72,6 +72,14 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 - Link his own previous articles when they cover a feature used in the post.
 - Don't invent facts (e.g. puzzle story details) that aren't in the source material.
 
+### Social posts (LinkedIn)
+
+- Same voice as the blog, but short. His network already knows he moved to Snowflake: don't re-announce the job change.
+- Open with the hook directly ("Hello World, again. And again, and again. 😅"), without a lead-in like "That's right.", which only works in the blog post's context.
+- Explain *why now* through a concrete trigger ("The Advent of Code, and the fact that I'm now at Snowflake, gave me the push to open a new blog, so here I am!") rather than a bare announcement ("Yes, I'm opening a new blog."). A self-aware aside before it works well ("Well, I do like blogging, don't I? In fact…").
+- Put hashtags inline in the text where the word naturally appears ("#AdventOfCode, and the fact that I'm now at #Snowflake…"), and don't repeat them in the closing hashtag list.
+- End with a link to the specific post being promoted (not the blog home page) and a few hashtags.
+
 ### Learning from feedback
 
 Davide will refine this style over time. Whenever he gives feedback on tone, wording, or structure (a correction or an approval of a non-obvious choice), update the rules above right away so future posts apply it. Add new rules in the most relevant subsection, and replace rules his feedback supersedes instead of keeping conflicting ones.
