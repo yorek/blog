@@ -16,7 +16,15 @@ interface Props {
 const { title, description, image, crumb } = Astro.props;
 ---
 <html lang="en">
-  <head><BaseHead title={title} description={description} image={image} /></head>
+  <head>
+    <BaseHead title={title} description={description} image={image} />
+    <script
+      data-goatcounter="https://davidemauri.goatcounter.com/count"
+      data-goatcounter-settings={JSON.stringify({ path: `/blog${Astro.url.pathname.replace(/^\/blog/, '')}` })}
+      async
+      src="//zgo.at/count.js"
+    ></script>
+  </head>
   <body>
     <Sidebar />
     <div class="overlay" id="overlay"></div>
