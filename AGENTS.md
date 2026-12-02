@@ -29,6 +29,8 @@ Consult these guides before working on related tasks:
 
 Posts live in `src/content/posts/*.md`. Frontmatter: `title`, `description`, `pubDate` (YYYY-MM-DD), `tags`, and optionally `updatedDate`, `heroImage`, and `draft: true` (draft posts are hidden in production, visible in `astro dev`).
 
+Before writing or editing any post, read and follow the [Markdown style guide](MARKDOWN-STYLE-GUIDE.md) for formatting conventions (headings, code blocks, lists, links, and so on).
+
 ### Davide's tone and style
 
 Every post must sound like Davide (Data Geek, storyteller, developer at heart; former Azure SQL PM, now Query Language PM at Snowflake). Reference posts for tone: his Advent of Code 2022 series on dev.to/Medium (e.g. https://dev.to/azure/advent-of-code-day-2-1fb2) and `src/content/posts/advent-of-code-2026-day-01.md`, which he approved.
