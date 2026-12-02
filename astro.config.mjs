@@ -24,11 +24,21 @@ export default defineConfig({
       // Downloaded at build time and self-hosted; visitors never call Google.
       provider: fontProviders.google(),
       name: 'Roboto',
-      cssVariable: '--font-roboto',
+      cssVariable: '--font-body',
       weights: [400, 500, 700],
       styles: ['normal', 'italic'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      // Headings font, matching www.davidemauri.it.
+      provider: fontProviders.google(),
+      name: 'Sora',
+      cssVariable: '--font-heading',
+      weights: [400, 500, 600],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['Avenir Next', 'system-ui', 'sans-serif'],
     },
   ],
 });
