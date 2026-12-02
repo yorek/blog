@@ -38,7 +38,7 @@ const goatcounterPath = `/post${Astro.url.pathname.replace(/^\/post/, '')}`;
         <Panel><slot name="panel" /></Panel>
       </div>
       <footer class="footer">
-        © {new Date().getFullYear()} {AUTHOR}. Built with <a href="https://astro.build">Astro</a>.<br />
+        © {new Date().getFullYear()} {AUTHOR}. Built with <a href="https://astro.build">Astro</a>.&nbsp;
         Last updated <time id="last-updated" datetime={buildDate.toISOString()}>{new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(buildDate)}</time>
       </footer>
     </div>
