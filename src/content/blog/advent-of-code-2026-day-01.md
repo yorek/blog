@@ -142,4 +142,8 @@ FROM
 
 Part 2, done. I told you this one was easy. 😅
 
-See you tomorrow for Day 2!
+## Conclusion
+
+Day 1 was a warm-up, but it was already a nice tour of what Snowflake gives you right out of the box: a user stage to drop files into, the ability to query those files directly, the powerful `COPY INTO` to load them into a table, and `ACCUMULATE` to build the `PRODUCT` aggregate that SQL is missing. No hacks needed.
+
+I'm pretty sure the next days won't be this easy, but that's exactly where the fun begins. See you tomorrow for Day 2!

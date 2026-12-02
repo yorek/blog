@@ -44,7 +44,7 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 - Give key features a short qualifier that conveys their value ("the powerful `COPY INTO` command") and say what they do in plain terms ("to move the data from the file into a table").
 - Don't explain every option in setup/plumbing code. Keep the focus on the main topic (the puzzle), and wrap up setup steps with a short, upbeat closer ("That's it, super easy. We're now ready for the challenge!").
 - Link consecutive steps with sequencing words ("Then…", "Now…") so the text flows as a continuous story instead of standalone instructions.
-- When a sentence changes, re-check the connector of the next sentence so the logic still flows (e.g. "though" becomes "in fact" when the next sentence confirms rather than contrasts).
+- When a sentence changes, re-check the connector of the next sentence so the logic still flows (e.g. "though" becomes "in fact" when the next sentence confirms rather than contrasts; "but", not "and", when turning a difficulty into something positive: "the next days won't be this easy, but that's exactly where the fun begins").
 - Open posts with a playful hook that plays on the title or context ("That's right. Hello World, again. And again, and again."), not a plain formal greeting ("Hi! I'm Davide Mauri, and welcome to my new blog.").
 - Highlight convenient features with genuine, casual enthusiasm ("super convenient", "super easy") and explain why they make life easier.
 - When there are several ways to do something (UI vs CLI), acknowledge the alternatives and state his personal preference ("Everything can be done via the UI too, but I just prefer…"). He prefers CLI tools such as the Snowflake CLI (`snow`).
@@ -57,7 +57,8 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 - Short paragraphs. Use `##` headings for the main steps (e.g. "Loading the input", "Part 1", "Part 2").
 - Show the code, then explain the *why* behind the key features or clauses in plain language. Briefly explain Snowflake features a newcomer may not know.
 - Close each completed step with a short punchline ("Part 1, done."). The final step can add a playful callback to something said earlier ("Part 2, done. I told you this one was easy. 😅").
-- Don't add an "Additional notes" section by default; Davide removed it from the Day 1 post. Only propose one when there is a genuinely important insight, and ask first. End with a short friendly sign-off ("See you tomorrow for Day 2!").
+- Don't add an "Additional notes" section by default; Davide removed it from the Day 1 post. Only propose one when there is a genuinely important insight, and ask first.
+- End with a short `## Conclusion` section: a brief recap of the features used (no new tips), a light callback to earlier jokes, a teaser for what's next, and a friendly sign-off ("See you tomorrow for Day 2!").
 
 **Technical content**
 - SQL must be correct and runnable; fix bugs found in source notes and tell Davide what was changed.
