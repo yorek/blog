@@ -1,15 +1,17 @@
 // Create (or update) a dev.to article from a blog post, as an unpublished draft.
-// Usage: DEVTO_API_KEY=... node scripts/devto-draft.mjs src/content/posts/<post>.md [--publish]
+// Usage: DEVTO_API_KEY=... node scripts/devto-draft.mjs src/content/posts/<post>.md [--publish] [--cover=<image url>]
 import { readFileSync } from 'node:fs';
 import { basename, extname } from 'node:path';
 
 const SITE = 'https://blog.davidemauri.it';
 const API = 'https://dev.to/api';
 
-const [file, flag] = process.argv.slice(2);
+const [file, ...flags] = process.argv.slice(2);
+const publish = flags.includes('--publish');
+const cover = flags.find((f) => f.startsWith('--cover='))?.slice('--cover='.length);
 const key = process.env.DEVTO_API_KEY;
 if (!file || !key) {
-  console.error('Usage: DEVTO_API_KEY=... node scripts/devto-draft.mjs <post.md> [--publish]');
+  console.error('Usage: DEVTO_API_KEY=... node scripts/devto-draft.mjs <post.md> [--publish] [--cover=<image url>]');
   process.exit(1);
 }
 
@@ -36,7 +38,8 @@ const article = {
   body_markdown: body.trim() + '\n',
   tags,
   canonical_url,
-  published: flag === '--publish',
+  published: publish,
+  ...(cover && { main_image: cover }),
 };
 
 const headers = {

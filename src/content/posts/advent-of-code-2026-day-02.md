@@ -4,7 +4,6 @@ description: 'Day 2 of the Advent of Code with Snowflake SQL: session variables,
 pubDate: 2026-12-02
 tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-02.jpg'
-draft: true
 ---
 
 Today's challenge ([Day 2](https://adventofcode.com/2026/day/2)) is a little bit more complicated than [Day 1](https://blog.davidemauri.it/post/advent-of-code-2026-day-01/), of course, but not much: still something that SQL can handle very nicely. Let's see how.
