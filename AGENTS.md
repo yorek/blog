@@ -90,7 +90,7 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 
 ### Cross-posting to dev.to
 
-Use `scripts/devto-draft.mjs`: it creates (or updates, matched by canonical URL) an unpublished dev.to draft, with the canonical URL set to `https://blog.davidemauri.it/post/<slug>/`. Only add `--publish` if Davide explicitly asks.
+Use `scripts/devto-draft.mjs`: it creates (or updates, matched by canonical URL) an unpublished dev.to draft, with the canonical URL set to `https://blog.davidemauri.it/post/<slug>/`. Only add `--publish` if Davide explicitly asks. Add `--cover=<image url>` to set the dev.to cover image (the script doesn't upload the local hero image).
 
 - The API key is the `devto_api_key` secret. The `DEVTO_API_KEY="<devto_api_key>"` prefix must be the **very first thing** in the command: secret injection doesn't work after `cd … &&`, and the script then gets a bad key and fails with `401 unauthorized`. Use absolute paths instead of `cd`:
 
