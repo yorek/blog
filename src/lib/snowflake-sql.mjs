@@ -4,7 +4,7 @@ export default {
   embeddedLangs: ['sql'],
   patterns: [
     {
-      match: '(?i)(CREATE\\s+(?:OR\\s+REPLACE\\s+)?TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?)([A-Z_$][A-Z0-9_$]*\\.[A-Z_$][A-Z0-9_$]*\\b)',
+      match: '(?i)(CREATE\\s+(?:OR\\s+REPLACE\\s+)?(?:(?:TEMPORARY|TRANSIENT|DYNAMIC)\\s+)?(?:TABLE|SCHEMA|DATABASE|VIEW)\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?)([A-Z_$][A-Z0-9_$]*(?:\\.[A-Z_$][A-Z0-9_$]*)*\\b)',
       captures: {
         1: { name: 'keyword.control.sql' },
         2: { name: 'meta.snowflake.qualified-identifier' },
@@ -21,18 +21,18 @@ export default {
       name: 'meta.snowflake.stage-path',
     },
     {
-      match: '(?i)\\b(TYPE|FIELD_DELIMITER|COMPRESSION|MULTI_LINE|ON_ERROR)(\\s*=\\s*)([A-Z_][A-Z0-9_$]*)\\b',
+      match: '(?i)\\b(TYPE|FIELD_DELIMITER|COMPRESSION|MULTI_LINE|ON_ERROR|TARGET_LAG)(\\s*=\\s*)([A-Z_][A-Z0-9_$]*)\\b',
       captures: {
         1: { name: 'keyword.control.sql' },
-        3: { name: 'constant.language.snowflake.sql' },
+        3: { name: 'variable.parameter.value.snowflake.sql' },
       },
     },
     {
-      match: '(?i)\\b(?:WAREHOUSE|LIST|FILE|FORMAT|FILE_FORMAT|FORMAT_NAME|ON_ERROR|TYPE|CSV|FIELD_DELIMITER|NONE|COMPRESSION|MULTI_LINE|FALSE)\\b',
+      match: '(?i)\\b(?:WAREHOUSE|LIST|FILE|FORMAT|FILE_FORMAT|FORMAT_NAME|ON_ERROR|TYPE|CSV|FIELD_DELIMITER|NONE|COMPRESSION|MULTI_LINE|FALSE|TEMPORARY|OVERWRITE|TARGET_LAG|LATERAL|REFRESH|STRING)\\b',
       name: 'keyword.control.sql',
     },
     {
-      match: '(?i)\\bACCUMULATE\\b(?=\\s*\\()',
+      match: '(?i)\\b(?:ACCUMULATE|POSITION|SUBSTR|FLATTEN|ARRAY_GENERATE_RANGE|LENGTH|MOD)\\b(?=\\s*\\()',
       name: 'support.function.sql',
     },
     {

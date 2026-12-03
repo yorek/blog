@@ -1,5 +1,5 @@
 // Create (or update) a dev.to article from a blog post, as an unpublished draft.
-// Usage: DEVTO_API_KEY=... node scripts/devto-draft.mjs src/content/blog/<post>.md [--publish]
+// Usage: DEVTO_API_KEY=... node scripts/devto-draft.mjs src/content/posts/<post>.md [--publish]
 import { readFileSync } from 'node:fs';
 import { basename, extname } from 'node:path';
 
@@ -29,7 +29,7 @@ const tags = (fm.match(/^tags:\s*\[(.*)\]$/m)?.[1] ?? '')
   .slice(0, 4); // dev.to allows at most 4 alphanumeric tags
 
 const id = basename(file, extname(file));
-const canonical_url = `${SITE}/blog/${id}/`;
+const canonical_url = `${SITE}/post/${id}/`;
 const article = {
   title: field('title'),
   description: field('description'),

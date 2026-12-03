@@ -29,6 +29,8 @@ Consult these guides before working on related tasks:
 
 Posts live in `src/content/posts/*.md`. Frontmatter: `title`, `description`, `pubDate` (YYYY-MM-DD), `tags`, and optionally `updatedDate`, `heroImage`, and `draft: true` (draft posts are hidden in production, visible in `astro dev`).
 
+Advent of Code post titles (from Day 2 on) use the format `AOC 2026 - Day N: <Puzzle Title>`, with the puzzle's own title. Don't add "with Snowflake": the whole series uses Snowflake.
+
 Before writing or editing any post, read and follow the [Markdown style guide](MARKDOWN-STYLE-GUIDE.md) for formatting conventions (headings, code blocks, lists, links, and so on).
 
 ### Davide's tone and style
@@ -37,6 +39,7 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 
 **Voice**
 - First person, conversational, friendly. Write as if explaining to a colleague: "I decided to…", "Easy, right? Well, almost."
+- Pronouns (approved by Davide): "I" for what he did ("I created a file format…"); "you" to address the reader or describe what a feature lets anyone do ("If you have been following me for a while…", "`ACCUMULATE` lets you define…"); "we" for shared moments ("We're now ready for the challenge!"). Keep this consistent across posts.
 - Transitions should sound warm and enthusiastic, never cold or formal. Use "Well, time to get started!" or "So, without further ado, let's go!" rather than "Let's get started." Don't reuse the same catchphrase across posts; vary them.
 - Don't overuse the same filler opener: "Well, …" is fine once, but don't stack it in nearby sentences. Prefer a direct enthusiastic word ("Great to start…").
 - Honest and pragmatic. Say what he chose and why, admit simpler or imperfect choices ("While I'm sure there are better ways to do that…", "I'm really all in for the KISS approach").
@@ -46,6 +49,7 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 - Inclusive of the audience: make the content useful to newcomers and, where possible, to veterans too.
 - Explain things from his own point of view, in one flowing sentence ("The `-c` option means that I'm using a connection named `TRIAL`…"), rather than detached, manual-like statements split into short sentences ("The `-c` option tells the CLI which connection to use. I have…").
 - Keep explanations of simple things short and to the point ("`METADATA$FILE_ROW_NUMBER` returns the line number."). Don't pad them with extra commentary or speculative "this is handy because…" asides.
+- Don't use rhetorical quiz questions to introduce a feature ("Did you notice that…?"). State his personal appreciation directly ("Something I truly like about Snowflake, something tiny and simple if you want, but that makes my life easier as a developer, is…").
 - Narrate steps as a forward-moving walkthrough in the present ("With that set, now I can use…"), not as a retrospective past-tense recap ("Once I was happy with what I saw, I loaded…").
 - Give key features a short qualifier that conveys their value ("the powerful `COPY INTO` command") and say what they do in plain terms ("to move the data from the file into a table").
 - Don't explain every option in setup/plumbing code. Keep the focus on the main topic (the puzzle), and wrap up setup steps with a short, upbeat closer ("That's it, super easy. We're now ready for the challenge!").
@@ -58,16 +62,18 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 **Structure**
 - Open with context and motivation: why he's doing this, what's new, a link to his past experience (SQL Server / Azure SQL) when relevant.
 - Make it easy for readers to follow along hands-on, and say so up front (e.g. he uses a free Snowflake trial account so anyone can reproduce the work without spending money).
-- Don't assume readers know the context. Briefly explain what the topic is (e.g. what the Advent of Code is), and link to the original source (e.g. the day's puzzle page). Put this primer in its own `##` section with a "101"-style title (e.g. "Advent Of Code 101").
+- Don't assume readers know the context. Briefly explain what the topic is (e.g. what the Advent of Code is), and link to the original source (e.g. the day's puzzle page). Put this primer in its own `##` section with a "101"-style title (e.g. "Advent Of Code 101"). In a series, include the primer only in the first post; later posts just link the previous post and the day's puzzle page in the opening.
 - Set expectations about difficulty with a friendly, upbeat line (e.g. "very easy, and with SQL it is going to be solved in a second. Great to start stretching our SQL muscles!").
 - Short paragraphs. Use `##` headings for the main steps (e.g. "Loading the input", "Part 1", "Part 2").
 - Show the code, then explain the *why* behind the key features or clauses in plain language. Briefly explain Snowflake features a newcomer may not know.
 - Close each completed step with a short punchline ("Part 1, done."). The final step can add a playful callback to something said earlier ("Part 2, done. I told you this one was easy. 😅").
 - Don't add an "Additional notes" section by default; Davide removed it from the Day 1 post. Only propose one when there is a genuinely important insight, and ask first.
+- Davide's drafting instructions (e.g. "cover only Part 1, I'll add Part 2 later") are for you, not for readers: don't mention them in the post, and write it as if the missing parts will just be appended.
 - End with a short `## Conclusion` section: a brief recap of the features used (no new tips), a light callback to earlier jokes, a teaser for what's next, and a friendly sign-off ("See you tomorrow for Day 2!").
 
 **Technical content**
 - SQL must be correct and runnable; fix bugs found in source notes and tell Davide what was changed.
+- Explain the code as it is written. Don't describe it through equivalent rewrites that don't appear in it (e.g. "really a `-1` before the `MOD`" when the code has `+ 5`): it confuses readers.
 - The source notes (e.g. `../advent-of-code/day-NN.md`) are the source of truth for commands and code. Davide may update them; re-read them and keep the post in sync. Snowflake CLI commands use his `TRIAL` connection (`-c TRIAL`).
 - Compare with T-SQL / SQL Server where it adds insight, without bashing either.
 - Follow Snowflake docs terminology, and check docs (`cortex search docs`) for feature claims.
@@ -81,6 +87,20 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 - Explain *why now* through a concrete trigger ("The Advent of Code, and the fact that I'm now at Snowflake, gave me the push to open a new blog, so here I am!") rather than a bare announcement ("Yes, I'm opening a new blog."). A self-aware aside before it works well ("Well, I do like blogging, don't I? In fact…").
 - Put hashtags inline in the text where the word naturally appears ("#AdventOfCode, and the fact that I'm now at #Snowflake…"), and don't repeat them in the closing hashtag list.
 - End with a link to the specific post being promoted (not the blog home page) and a few hashtags.
+
+### Cross-posting to dev.to
+
+Use `scripts/devto-draft.mjs`: it creates (or updates, matched by canonical URL) an unpublished dev.to draft, with the canonical URL set to `https://blog.davidemauri.it/post/<slug>/`. Only add `--publish` if Davide explicitly asks.
+
+- The API key is the `devto_api_key` secret. The `DEVTO_API_KEY="<devto_api_key>"` prefix must be the **very first thing** in the command: secret injection doesn't work after `cd … &&`, and the script then gets a bad key and fails with `401 unauthorized`. Use absolute paths instead of `cd`:
+
+  ```bash
+  DEVTO_API_KEY="<devto_api_key>" node /Users/dmauri/Work/_git/_yorek/blog/scripts/devto-draft.mjs /Users/dmauri/Work/_git/_yorek/blog/src/content/posts/<post>.md
+  ```
+
+- Run it outside the sandbox (`dangerously_disable_sandbox: true`): inside, DNS for `dev.to` fails.
+- On a `401`, first double-check the command shape above before asking Davide to rotate the key.
+- Links to other posts must be absolute (`https://blog.davidemauri.it/post/<slug>/`), so they also work on dev.to.
 
 ### Learning from feedback
 
