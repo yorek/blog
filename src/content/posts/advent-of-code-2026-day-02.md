@@ -14,7 +14,7 @@ Today's challenge ([Day 2](https://adventofcode.com/2026/day/2)) is a little bit
 The puzzle gives a "program", a string like this one:
 
 ```txt
-roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+yygoyovgyovyorrrorvovyv...
 ```
 
 Each letter is a waypoint, identified by a color, that a robot must reach. The colors are red (`r`), orange (`o`), yellow (`y`), green (`g`), blue (`b`), and violet (`v`), and the robot starts at a red waypoint. The catch is that the robot can only move forward, following the sequence `roygbv`. So if it is at `g` and the next waypoint is `y`, it can't go back: it has to go all the way around, `g → b → v → r → o → y`.
@@ -26,10 +26,10 @@ In other words, the `roygbv` sequence works like a ring (or a round robin, if yo
 This time the input is a single string, so there is no need to upload a file. I'm storing it in a [session variable](https://docs.snowflake.com/en/sql-reference/session-variables), which is super convenient for quick experiments like this one:
 
 ```snowflake-sql
-SET v = 'rrbbyy';
+SET v = 'vbgyor';
 ```
 
-Here I'm using a short sample string, so that it's easy to check the results by hand; to get the real answer, just replace it with your puzzle input.
+Here I'm using a short sample string, so that it's easy to check the results by hand; to get the real answer, just replace it with the puzzle input.
 
 Now I need to turn the string into a table with one row per color. My first thought was `SPLIT_TO_TABLE`, but it needs a delimiter, and here there is none. So I went the usual way: use `ARRAY_GENERATE_RANGE` (with `FLATTEN`) to create a list of numbers, and then `SUBSTR` to extract one letter for each of them:
 
@@ -50,7 +50,7 @@ That's it: the program is now a table, and the puzzle is pretty much solved alre
 
 ## Part 1
 
-The idea is to turn each color into its position in the `roygbv` string, using `POSITION`, and then compute how many forward steps are needed to go from the current position to the next one. The current position is simply the previous row's position, which `LAG` gives for free. For the first row there is no previous row, so `COALESCE` makes it start at red, position 1:
+The idea is to turn each color into its position in the `roygbv` string, using the `POSITION` function, and then compute how many forward steps are needed to go from the current position to the next one. Since the program string tells the robot where it must go next, the current position is simply the previous row's position, which `LAG` gives for free. For the first row there is no previous row, so `COALESCE` makes it start at red, position 1:
 
 ```snowflake-sql
 CREATE OR REPLACE TEMPORARY TABLE DAY02.STEPS
@@ -82,7 +82,7 @@ This also handles repeated colors: when the next color is the same as the curren
 | b → o    | -3         | 3 (b → v → r → o)     |
 | b → b    | 0          | 6 (full lap)          |
 
-I started with a more explicit `IFF(next_pos - cur_pos <= 0, next_pos - cur_pos + 6, next_pos - cur_pos)`, which does exactly the same thing, but I like the `MOD` version more: it says "ring" much more clearly, at least to me.
+I started with a more explicit `IFF(next_pos - cur_pos <= 0, next_pos - cur_pos + 6, next_pos - cur_pos)`, which does exactly the same thing, but it didn't look elegant or easy to understand. I like the `MOD` version more: it says "ring" much more clearly, at least to me.
 
 Now the answer is just a sum away:
 
@@ -105,9 +105,13 @@ Part 2 looked much more complicated at first read: it asks to rearrange the prog
 
 > The program `vrvbvg` could be rearranged into `rvvvbg`, a total distance of 33.
 
-At first I was tricked into thinking that, for every row, I had to look at all the steps after the current position to find the furthest one, and then do the same for the next row, and so on. That's obviously a very resource-consuming process, as it is O(n²). That didn't feel right.
+At first I was tricked into thinking that, for every row, I had to look at all the steps after the current position to find the furthest one, and then do the same for the next row, and so on. That's obviously a very resource-consuming process, as it is potentially O(n²). That didn't feel right.
 
-Then I realized there is no need for that. The longest move is when the robot is on a color and the next waypoint has the same color, which means it has to travel a full lap of 6 steps. So the furthest distance comes from keeping all the colors grouped together. And since the robot starts from red (`r`), a way to sort the rows is to calculate, for each of them, the distance from `r`, and then use it to rebuild the new program string.
+Then I realized there is no need for that. The longest possible move is when the next waypoint has the same color as the current one: the robot has to do a full lap, 6 steps. So, to make the robot travel as far as possible, all the waypoints of the same color must be kept together.
+
+But in which order should the groups come? The robot starts from red (`r`), so the red waypoints go first: each of them is a full lap. Then the groups should follow the `roygbv` sequence backwards: violet, then blue, then green, and so on. That way, every time the robot moves to a new group, the next color is just *behind* the current one, and it has to travel almost a full lap (5 steps) to reach it.
+
+The easy way to get that order is to calculate, for each waypoint, how far its color is from `r` going forward (with red itself being a full lap, 6), and then sort the waypoints from the furthest to the closest. In the example above, that's exactly what turns `vrvbvg` into `rvvvbg`.
 
 So the overall process becomes:
 
@@ -116,7 +120,7 @@ So the overall process becomes:
 3. Calculate the distance the robot has to travel, using the new sorting.
 4. Sum all the distances to get the final answer.
 
-Since the steps come one after the other and are connected together, I decided to experiment with [dynamic tables](https://docs.snowflake.com/en/user-guide/dynamic-tables-intro).
+Since the steps come one after the other and are connected together, I decided to experiment with [DYNAMIC TABLES](https://docs.snowflake.com/en/user-guide/dynamic-tables-intro).
 
 Oh my, what a fantastic tool!
 
@@ -129,7 +133,7 @@ CREATE OR REPLACE SCHEMA DAY02; --cleanup all objects from Part 1
 
 CREATE TABLE IF NOT EXISTS DAY02.RAW_INPUT (s STRING);
 
-INSERT OVERWRITE INTO DAY02.RAW_INPUT VALUES ($v);
+INSERT INTO DAY02.RAW_INPUT VALUES ($v);
 ```
 
 Then the first step: generate one row per color and decode it to its numerical position:
@@ -165,6 +169,8 @@ SELECT
 FROM
     DAY02.INPUT;
 ```
+
+Good old `MOD` helps here too. `MOD(pos + 5 - 1, 6) + 1` is exactly the same formula used in Part 1, `MOD(next_pos - cur_pos + 5, 6) + 1`, with the current position fixed to red: `cur_pos` is always 1, and that's the `- 1` in the code. So it gives the number of forward steps from `r` to each color, again wrapping around the ring: `o` is 1 step away, `y` 2, `g` 3, `b` 4, `v` 5, and `r` itself is a full lap, 6. Sorting by it in descending order puts red first, then violet, blue, and so on, which is just the order I need.
 
 And the last step, which calculates the distance between each color and the next, exactly like in Part 1:
 
@@ -215,8 +221,8 @@ Part 2, done. Much less complicated than it looked at first read. 😄
 
 ## Conclusion
 
-Day 2 was another nice one: a session variable to hold the input, `ARRAY_GENERATE_RANGE` and `FLATTEN` to split a string with no delimiter into rows, column aliases used right in the same `SELECT`, `LAG` to look at the previous step, and good old `MOD` to turn a list of colors into a ring.
+Day 2 brought the exploration of quite a few *very* interesting Snowflake features: a session variable to hold the input, `ARRAY_GENERATE_RANGE` and `FLATTEN` to split a string with no delimiter into rows, column aliases used right in the same `SELECT`, and dynamic tables. Dynamic tables are really fantastic: they make building a pipeline super easy. Just write the `SELECT` for each step, and Snowflake takes care of the rest. Together with `INSERT OVERWRITE` to swap the input in one go, they helped a lot to make the code for Part 2 clean and very easy to understand.
 
-And then the real star of the day: dynamic tables. They make building a pipeline super easy: just write the `SELECT` for each step, and Snowflake takes care of the rest. Together with `INSERT OVERWRITE` to swap the input in one go, chaining the Part 2 steps was a breeze.
+And, on a more personal note, it looks like my ghost writer is working nicely. This post is exactly what I would have written myself...just better: better English, better flow, better sentences. And, most importantly, it took only a few minutes, not the hour I would have had to spend otherwise. 😅
 
 See you tomorrow for Day 3, if I can keep up with the challenges!
