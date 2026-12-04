@@ -29,7 +29,7 @@ Consult these guides before working on related tasks:
 
 Posts live in `src/content/posts/*.md`. Frontmatter: `title`, `description`, `pubDate` (YYYY-MM-DD), `tags`, and optionally `updatedDate`, `heroImage`, and `draft: true` (draft posts are hidden in production, visible in `astro dev`).
 
-Advent of Code post titles (from Day 2 on) use the format `AOC 2026 - Day N: <Puzzle Title>`, with the puzzle's own title. Don't add "with Snowflake": the whole series uses Snowflake.
+Advent of Code post titles (from Day 2 on) use the format `AOC 2026 - Day N: <Puzzle Title>`, with the puzzle's own title. Don't add "with Snowflake": the whole series uses Snowflake. The same goes for social posts about the series ("Day 2 of #AdventOfCode, and this time…").
 
 Before writing or editing any post, read and follow the [Markdown style guide](MARKDOWN-STYLE-GUIDE.md) for formatting conventions (headings, code blocks, lists, links, and so on).
 
@@ -62,7 +62,7 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 **Structure**
 - Open with context and motivation: why he's doing this, what's new, a link to his past experience (SQL Server / Azure SQL) when relevant.
 - Make it easy for readers to follow along hands-on, and say so up front (e.g. he uses a free Snowflake trial account so anyone can reproduce the work without spending money).
-- Don't assume readers know the context. Briefly explain what the topic is (e.g. what the Advent of Code is), and link to the original source (e.g. the day's puzzle page). Put this primer in its own `##` section with a "101"-style title (e.g. "Advent Of Code 101"). In a series, include the primer only in the first post; later posts just link the previous post and the day's puzzle page in the opening.
+- Don't assume readers know the context. Briefly explain what the topic is (e.g. what the Advent of Code is), and link to the original source (e.g. the day's puzzle page). Put this primer in its own `##` section with a "101"-style title (e.g. "Advent Of Code 101"). In a series, include the primer only in the first post; later posts just link the day's puzzle page in the opening. Don't add a link to the previous post: the blog page already links it.
 - Set expectations about difficulty with a friendly, upbeat line (e.g. "very easy, and with SQL it is going to be solved in a second. Great to start stretching our SQL muscles!").
 - Short paragraphs. Use `##` headings for the main steps (e.g. "Loading the input", "Part 1", "Part 2").
 - Show the code, then explain the *why* behind the key features or clauses in plain language. Briefly explain Snowflake features a newcomer may not know.
@@ -85,8 +85,11 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 - Same voice as the blog, but short. His network already knows he moved to Snowflake: don't re-announce the job change.
 - Open with the hook directly ("Hello World, again. And again, and again. 😅"), without a lead-in like "That's right.", which only works in the blog post's context.
 - Explain *why now* through a concrete trigger ("The Advent of Code, and the fact that I'm now at Snowflake, gave me the push to open a new blog, so here I am!") rather than a bare announcement ("Yes, I'm opening a new blog."). A self-aware aside before it works well ("Well, I do like blogging, don't I? In fact…").
-- Put hashtags inline in the text where the word naturally appears ("#AdventOfCode, and the fact that I'm now at #Snowflake…"), and don't repeat them in the closing hashtag list.
-- End with a link to the specific post being promoted (not the blog home page) and a few hashtags.
+- Put hashtags inline in the text, on the first mention of the word ("#AdventOfCode, and the fact that I'm now at #Snowflake…", "#DynamicTables above all"). No closing hashtag list.
+- LinkedIn doesn't render markdown: no backticks or other markdown formatting.
+- End with a link to the specific post being promoted (not the blog home page).
+- If the blog post has a personal aside (e.g. the "ghost writer" note about writing the post in minutes instead of an hour), carry a short version of it into the LinkedIn post, just before the link.
+- Keep it light on details: describe the puzzle in one short, vague line ("Day 2 of #AdventOfCode: still simple but with interesting string shift tricks."), don't walk through Part 1/Part 2 or the solution, and don't list every feature used. Say the day pushed him to explore several cool Snowflake features and highlight just the main one (e.g. "Dynamic Tables above all").
 
 ### Cross-posting to dev.to
 
