@@ -3,6 +3,7 @@ title: 'AOC 2026 - Day 3: Foggy Forest'
 description: 'Day 3 of the Advent of Code with Snowflake SQL: loading a file from a stage, turning a grid into rows with FLATTEN, self-joins to find squares, a 90-degree rotation to find the tilted ones, and a classic relational division.'
 pubDate: 2026-12-03
 tags: ['snowflake', 'sql', 'adventofcode']
+heroImage: '../../assets/advent-of-code-2026-day-03.jpg'
 ---
 
 A bit late today, as I was at the Snowflake Christmas Party! ❄️🥳 It's not past midnight yet, though, so I'm still on time 😉. Today's challenge ([Day 3](https://adventofcode.com/2026/day/3)) was very interesting. When I first read it, I had no clue about how to solve it, and it looked almost impossible. I just had the feeling that it could be solved in SQL, but I didn't really know where to start. In the end, it turned out to be a really nice exercise in thinking geometrically with SQL.
