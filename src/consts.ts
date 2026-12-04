@@ -9,7 +9,7 @@ export const NAV = [
   { href: '/', label: 'Home', icon: 'home' },
   { href: '/tags/', label: 'Tags', icon: 'tag' },
   { href: '/archives/', label: 'Archives', icon: 'archive' },
-  { href: '/about/', label: 'About', icon: 'info' },
+  { href: 'https://www.davidemauri.it/', label: 'About', icon: 'info' },
 ] as const;
 
 export const SOCIAL = [
