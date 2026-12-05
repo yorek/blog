@@ -32,7 +32,7 @@ export default {
       name: 'keyword.control.sql',
     },
     {
-      match: '(?i)\\b(?:ACCUMULATE|POSITION|SUBSTR|FLATTEN|ARRAY_GENERATE_RANGE|LENGTH|MOD)\\b(?=\\s*\\()',
+      match: '(?i)\\b(?:ACCUMULATE|POSITION|SUBSTR|FLATTEN|ARRAY_GENERATE_RANGE|LENGTH|MOD|DECODE|BITOR_AGG|LISTAGG)\\b(?=\\s*\\()',
       name: 'support.function.sql',
     },
     {

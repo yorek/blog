@@ -118,11 +118,11 @@ test('ACCUMULATE uses the same color as the SQL COUNT function', () => {
 });
 
 test('system functions use the function color, LATERAL is a keyword', () => {
-  const html = render(`SELECT POSITION(ch IN 'roygbv'), SUBSTR(s, 1, 1), LENGTH(s), MOD(n + 5, 6), COUNT(*)
+  const html = render(`SELECT POSITION(ch IN 'roygbv'), SUBSTR(s, 1, 1), LENGTH(s), MOD(n + 5, 6), DECODE(c, 'r', 1, 0), BITOR_AGG(mask), LISTAGG(v, '') WITHIN GROUP (ORDER BY n), COUNT(*)
 FROM t, LATERAL FLATTEN(input => ARRAY_GENERATE_RANGE(1, 5)) f`);
   const functionColor = colorOf(html, 'COUNT');
 
-  for (const fn of ['POSITION', 'SUBSTR', 'LENGTH', 'MOD', 'FLATTEN', 'ARRAY_GENERATE_RANGE']) {
+  for (const fn of ['POSITION', 'SUBSTR', 'LENGTH', 'MOD', 'DECODE', 'BITOR_AGG', 'LISTAGG', 'FLATTEN', 'ARRAY_GENERATE_RANGE']) {
     assert.equal(colorOf(html, fn), functionColor, fn);
   }
   assert.equal(colorOf(html, 'LATERAL'), colorOf(html, 'SELECT'));
