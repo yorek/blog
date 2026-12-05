@@ -136,3 +136,21 @@ test('METADATA is highlighted while its dollar suffix and stage path stay defaul
   assert.equal(colorOf(html, '$FILE_ROW_NUMBER'), defaultColor);
   assert.equal(colorOf(html, '@~/day-01-input.txt'), defaultColor);
 });
+
+test('stage column placeholders stay default-colored', () => {
+  const html = render('SELECT $1, TRIM($2)');
+
+  assert.equal(colorOf(html, '$1'), defaultColor);
+  assert.equal(colorOf(html, '$2'), defaultColor);
+});
+
+test('dollar-dollar delimiters highlight multiline strings', () => {
+  const html = render(`SET input = $$
+rgbr
+?rv
+$$;`);
+  const stringColor = colorOf(html, 'rgbr');
+
+  assert.equal(colorOf(html, '$$'), stringColor);
+  assert.notEqual(stringColor, defaultColor);
+});

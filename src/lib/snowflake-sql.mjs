@@ -21,6 +21,15 @@ export default {
       name: 'meta.snowflake.stage-path',
     },
     {
+      match: '\\$[0-9]+\\b',
+      name: 'meta.snowflake.stage-column',
+    },
+    {
+      begin: '\\$\\$',
+      end: '\\$\\$',
+      name: 'string.quoted.other.snowflake.sql',
+    },
+    {
       match: '(?i)\\b(TYPE|FIELD_DELIMITER|COMPRESSION|MULTI_LINE|ON_ERROR|TARGET_LAG)(\\s*=\\s*)([A-Z_][A-Z0-9_$]*)\\b',
       captures: {
         1: { name: 'keyword.control.sql' },
