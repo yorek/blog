@@ -3,6 +3,7 @@ title: 'AOC 2026 - Day 4: Perilous Pier'
 description: 'Day 4 of the Advent of Code with Snowflake SQL: finding the shortest repeating instruction list for damaged barcodes, with colors as bits, BITOR_AGG, the new BITCOUNT function, and LISTAGG to glue it all into one giant barcode.'
 pubDate: 2026-12-04
 tags: ['snowflake', 'sql', 'adventofcode']
+heroImage: '../../assets/advent-of-code-2026-day-04.jpg'
 ---
 
 Barcodes, colors, and a printer that charges per instruction. When I read today's challenge ([Day 4](https://adventofcode.com/2026/day/4)), my first thought was: this smells like bits! Whenever there are repeating patterns, a bitmask usually turns out to be useful, at least from what I have seen so far. Colors can become numbers, numbers can become bits, and Snowflake has [a lot of bitwise functions](https://docs.snowflake.com/en/sql-reference/expressions-byte-bit) to play with. So, without further ado, let's go!
