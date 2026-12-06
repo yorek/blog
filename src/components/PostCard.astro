@@ -3,18 +3,22 @@ import type { Post } from '../lib/posts';
 import { readingTime } from '../lib/posts';
 import FormattedDate from './FormattedDate.astro';
 import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
 
 interface Props { post: Post }
 const { post } = Astro.props;
 ---
 <article class="card">
   <a href={`/post/${post.id}/`} class="card-link">
+    {post.data.heroImage && <Image class="card-thumb" src={post.data.heroImage} width={240} height={240} alt="" />}
+    <div class="card-body">
     <h2>{post.data.title}</h2>
     <p>{post.data.description}</p>
     <div class="meta">
       <span><Icon name="calendar" size={14} /><FormattedDate date={post.data.pubDate} /></span>
       <span><Icon name="clock" size={14} />{readingTime(post.body)} min read</span>
       {post.data.tags.length > 0 && <span><Icon name="tag" size={14} />{post.data.tags.join(', ')}</span>}
+    </div>
     </div>
   </a>
 </article>
