@@ -176,7 +176,7 @@ main { flex: 1; min-width: 0; max-width: var(--content-max); }
 .post-nav a { display: flex; flex-direction: column; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); color: var(--heading); font-weight: 500; font-size: 0.95rem; }
 .post-nav a:hover { text-decoration: none; background: var(--card-hover); }
 .post-nav small { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--text-muted); font-weight: 400; font-size: 0.78rem; }
-.post-nav .older { text-align: right; align-items: flex-end; }
+.post-nav .newer { text-align: right; align-items: flex-end; }
 [data-theme='dark'] .astro-code, [data-theme='dark'] .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
 
 /* ---------- Archives / tag pages ---------- */

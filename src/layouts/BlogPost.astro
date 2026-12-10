@@ -26,8 +26,8 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </div>
     )}
     <nav class="post-nav">
-      {next ? <a href={`/post/${next.id}/`}><small><Icon name="left" size={14} />Newer</small>{next.data.title}</a> : <span />}
-      {prev ? <a href={`/post/${prev.id}/`} class="older"><small>Older<Icon name="right" size={14} /></small>{prev.data.title}</a> : <span />}
+      {prev ? <a href={`/post/${prev.id}/`}><small><Icon name="left" size={14} />Older</small>{prev.data.title}</a> : <span />}
+      {next ? <a href={`/post/${next.id}/`} class="newer"><small>Newer<Icon name="right" size={14} /></small>{next.data.title}</a> : <span />}
     </nav>
   </article>
   {toc.length > 1 && (

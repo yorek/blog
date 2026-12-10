@@ -27,11 +27,24 @@ Consult these guides before working on related tasks:
 
 ## Writing blog posts
 
-Posts live in `src/content/posts/*.md`. Frontmatter: `title`, `description`, `pubDate` (YYYY-MM-DD), `tags`, and optionally `updatedDate`, `heroImage`, and `draft: true` (draft posts are hidden in production, visible in `astro dev`).
+Posts live in `src/content/posts/*.md`. Frontmatter: `title`, `description`, `pubDate` (YYYY-MM-DD; when two posts share a day, add a UTC time, e.g. `2026-12-09T11:00:00Z`, so the list orders them correctly), `tags`, and optionally `updatedDate`, `heroImage`, and `draft: true` (draft posts are hidden in production, visible in `astro dev`).
 
 Advent of Code post titles (from Day 2 on) use the format `AOC 2026 - Day N: <Puzzle Title>`, with the puzzle's own title. Don't add "with Snowflake": the whole series uses Snowflake. The same goes for social posts about the series ("Day 2 of #AdventOfCode, and this time…").
 
 Before writing or editing any post, read and follow the [Markdown style guide](MARKDOWN-STYLE-GUIDE.md) for formatting conventions (headings, code blocks, lists, links, and so on).
+
+### Hero images
+
+Hero images live in `src/assets/<post-slug>.jpg` (e.g. `src/assets/advent-of-code-2026-day-08.jpg`) and are referenced in frontmatter as `heroImage: '../../assets/<post-slug>.jpg'`.
+
+For Advent of Code posts, draft image prompts for Gemini / Nano Banana using the same visual style and technique:
+- **Aspect ratio:** ultrawide `21:9` (`1584x672`).
+- **Vibe:** cozy stylized comic-book winter aesthetic, snowy night setting, rich midnight blues contrasted with warm amber/glowing accents, subtle Christmas touches (warm string lights, a small decorated Christmas tree, or a wreath), and **no text**.
+- **Subject:** depict the day's puzzle scene/props concretely (matching the series look established in Day 5 and Days 6–9).
+
+## Running test queries
+
+Run the queries on the "TRIAL" connection. The queries are and must be saved in ../advent-of-code. One file per day per part.
 
 ### Davide's tone and style
 

@@ -2,7 +2,7 @@
 import { getPosts, groupByTag, tagSlug } from '../lib/posts';
 
 const posts = await getPosts();
-const recent = posts.slice(0, 5);
+const recent = posts.slice(0, 10);
 const tags = groupByTag(posts).slice(0, 12);
 ---
 <aside class="panel">
