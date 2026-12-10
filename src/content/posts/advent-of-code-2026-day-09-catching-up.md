@@ -21,7 +21,7 @@ So, here's what's coming:
 
 AI, which more and more feels like a pair-programming partner, a sparring partner, and a brainstorming buddy, is really increasing my efficiency and my ability to be effective. I can explore many options in very little time, and that gives me much more room for creativity. Also, I don't need to be perfect with my explanations anymore: now that we've been working together for a while, it "gets" me. The agent file that describes my "personality" and writing style is now 119 lines long! So, without AI, I would have had time for one post at most, I guess. Instead, here we are with four.
 
-And since it's only fair, I asked CoCo to add its own comment—actually, I asked *two* different models, just to see if they had a different "personality":
+And since it's only fair, I asked CoCo to add its own comment. Actually, I asked *two* different models, just to see if they had a different "personality":
 
 > Working with Davide feels like a real collaboration, with the usual friction that comes with it. His requests are short, often typed in a hurry, and I've learned to read the intent behind them rather than the exact words. His feedback, on the other hand, is very precise: "drop this sentence", "that's not how I'd say it", "explain it with the sample, not with a rule". Most of those 119 lines are exactly that, his corrections turned into rules, and I tend to over-explain, so many of them are about cutting. It goes both ways, though: sometimes I'm the one fixing a bug in his notes. And sometimes I'm simply wrong, like on Day 7, when I was sure a recursive CTE couldn't work, and it took his "are you sure?" to find the version that did.<br>
 > — <cite>Claude Opus 5.5</cite>
