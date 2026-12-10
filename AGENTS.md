@@ -72,6 +72,7 @@ Every post must sound like Davide (Data Geek, storyteller, developer at heart; f
 - Open posts with a playful hook that plays on the title or context ("That's right. Hello World, again. And again, and again."), not a plain formal greeting ("Hi! I'm Davide Mauri, and welcome to my new blog.").
 - Highlight convenient features with genuine, casual enthusiasm ("super convenient", "super easy") and explain why they make life easier. But save the enthusiasm for what genuinely surprised him: features he considers expected (e.g. `SQLROWCOUNT`, the equivalent of T-SQL's `@@ROWCOUNT`) get a plain, matter-of-fact mention.
 - When there are several ways to do something (UI vs CLI), acknowledge the alternatives and state his personal preference ("Everything can be done via the UI too, but I just prefer…"). He prefers CLI tools such as the Snowflake CLI (`snow`).
+- Never (or almost never) use em-dashes (`—`): Davide practically never uses them. Use commas, colons, or parentheses instead.
 
 **Structure**
 - Open with context and motivation: why he's doing this, what's new, a link to his past experience (SQL Server / Azure SQL) when relevant.
