@@ -4,7 +4,6 @@ description: 'Day 6 of the Advent of Code with Snowflake SQL: a tangled grid of 
 pubDate: 2026-12-09T10:00:00Z
 tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-06.jpg'
-draft: true
 ---
 
 Confession time. [Day 6](https://adventofcode.com/2026/day/6) came and went, and I didn't solve it. I started it, played with it a bit, and then real life (and work) knocked on the door, and I just couldn't dedicate more time to the challenges. Still, I thought it was worth sharing the idea I had, and why it didn't work out.

@@ -4,7 +4,6 @@ description: 'Day 8 of the Advent of Code with Snowflake SQL: a recursive CTE th
 pubDate: 2026-12-09T11:00:00Z
 tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-08.jpg'
-draft: true
 ---
 
 After having to turn Day 7 upside down to make a recursive CTE work, [Day 8](https://adventofcode.com/2026/day/8) is the one where a recursive CTE is the right tool right from the start, and makes the solution with SQL super easy and elegant. Part 1 is a walk in the park, while Part 2 throws in a really big number, and that's where the fun begins.

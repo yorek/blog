@@ -4,7 +4,6 @@ description: 'Day 7 of the Advent of Code with Snowflake SQL: finding an emergen
 pubDate: 2026-12-09T10:30:00Z
 tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-07.jpg'
-draft: true
 ---
 
 Two solutions for the price of one! [Day 7](https://adventofcode.com/2026/day/7) is a treasure hunt for an emergency backup shovel, and I solved it twice: first with a loop, and then, after a second look, with the recursive CTE I had in mind from the very beginning.

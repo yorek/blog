@@ -4,7 +4,6 @@ description: 'Day 9 of the Advent of Code with Snowflake SQL: a broken soft serv
 pubDate: 2026-12-09T12:00:00Z
 tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-09.jpg'
-draft: true
 ---
 
 Short post today, as I'm going to pass on [Day 9](https://adventofcode.com/2026/day/9). Not because it's too hard, but because, at least from what I have seen, it doesn't bring anything really new to the table, so I preferred to focus my time on [Day 8](https://blog.davidemauri.it/post/advent-of-code-2026-day-08/) instead, which was much more interesting to me because of the recursive CTE.

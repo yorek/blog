@@ -4,7 +4,6 @@ description: 'A rest day from the gym, a bit of extra time, and AI as a sparring
 pubDate: 2026-12-09T23:00:00Z
 tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-09-catching-up.jpg'
-draft: true
 ---
 
 Four posts in one day? Yes, you read that right. 😄 Today is my rest day from the gym, so I found myself with a bit more time than usual, and I decided to use it to catch up with the Advent of Code.
