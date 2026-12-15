@@ -4,7 +4,6 @@ description: 'Wrapping up my Advent of Code 2026 experiment: what I learned abou
 pubDate: 2026-12-15
 tags: ['snowflake', 'sql', 'adventofcode', 'ai']
 heroImage: '../../assets/advent-of-code-2026-wrap-up.jpg'
-draft: true
 ---
 
 That's a wrap on [Advent of Code 2026](https://adventofcode.com/2026)! Even though I skipped a few days along the way (Days 6, 9, 10, and 12, mostly to avoid writing yet another boilerplate loop when time was tight), this was one of the most fun and eye-opening experiments I have done in a while.
