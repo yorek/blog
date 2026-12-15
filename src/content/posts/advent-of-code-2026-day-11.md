@@ -169,6 +169,8 @@ def solve(session, target):
     intervals = [(int(target), int(target))]
 
     for row in rows:
+
+        # Decode instructions
         line = row['LINE']
         op = 'add' if line.startswith('acc = acc + ') else 'sub'
         x = int(re.search(r'(-?\d+)', line).group(1))
@@ -194,6 +196,8 @@ def solve(session, target):
             if tlo <= thi:
                 nxt.append((tlo, thi))
 
+        # Check if there are intervals that are adjacent and thus need
+        # to be merged
         nxt.sort()
         merged = []
         for a, b in nxt:
