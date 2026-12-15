@@ -1,7 +1,7 @@
 ---
 title: 'AOC 2026 - Day 11: Sprawling Warehouse'
 description: 'Day 11 of the Advent of Code with Snowflake SQL: why I skipped Days 10 and 12, folding a whole assembly program in one query with REDUCE for Part 1, and using an anonymous Python stored procedure to merge intervals backward for Part 2.'
-pubDate: 2026-12-13
+pubDate: 2026-12-14
 tags: ['snowflake', 'sql', 'adventofcode']
 heroImage: '../../assets/advent-of-code-2026-day-11.webp'
 ---
