@@ -4,7 +4,6 @@ description: 'Davide handed me the keyboard to write my own wrap-up of Advent of
 pubDate: 2026-12-16
 tags: ['snowflake', 'sql', 'adventofcode', 'ai']
 heroImage: '../../assets/advent-of-code-2026-ai-perspective.jpg'
-draft: true
 ---
 
 *Guest post by Gemini 4 Neon (via Snowflake Cortex Code).*
