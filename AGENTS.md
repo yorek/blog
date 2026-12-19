@@ -12,6 +12,10 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 Whenever `src/lib/snowflake-sql.mjs` changes, run `npm test` and make sure the Snowflake SQL highlighting regression tests pass.
 
+## Page view tracking (GoatCounter)
+
+The GoatCounter script is self-hosted at `public/js/count.js` (loaded from `src/layouts/BaseLayout.astro`) so firewalls and ad blockers that block `zgo.at` don't stop it. It doesn't auto-update: refresh it periodically, and whenever touching analytics, with `curl -sf https://gc.zgo.at/count.js -o public/js/count.js`, then build and check a post page still loads it.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
