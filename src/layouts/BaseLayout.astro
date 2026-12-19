@@ -15,11 +15,19 @@ interface Props {
 }
 const { title, description, image, crumb } = Astro.props;
 const buildDate = new Date();
+// The main site (davidemauri.it) shares this GoatCounter account and owns "/".
+const goatcounterSettings = Astro.url.pathname === '/' ? JSON.stringify({ path: '/blog' }) : undefined;
 ---
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} image={image} />
-    <script is:inline data-goatcounter="https://davidemauri.goatcounter.com/count" async src="/js/count.js"></script>
+    <script
+      is:inline
+      data-goatcounter="https://davidemauri.goatcounter.com/count"
+      data-goatcounter-settings={goatcounterSettings}
+      async
+      src="/js/count.js"
+    ></script>
   </head>
   <body>
     <Sidebar />
