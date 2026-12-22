@@ -12,8 +12,10 @@ interface Props {
   image?: ImageMetadata;
   /** Breadcrumb label shown in the top bar. */
   crumb?: string;
+  /** Hide the "Recent posts" list in the side panel. */
+  hideRecent?: boolean;
 }
-const { title, description, image, crumb } = Astro.props;
+const { title, description, image, crumb, hideRecent } = Astro.props;
 const buildDate = new Date();
 // The main site (davidemauri.it) shares this GoatCounter account and owns "/".
 const goatcounterSettings = Astro.url.pathname === '/' ? JSON.stringify({ path: '/blog' }) : undefined;
@@ -42,7 +44,7 @@ const goatcounterSettings = Astro.url.pathname === '/' ? JSON.stringify({ path: 
       </header>
       <div class="columns">
         <main><slot /></main>
-        <Panel><slot name="panel" /></Panel>
+        <Panel hideRecent={hideRecent}><slot name="panel" /></Panel>
       </div>
       <footer class="footer">
         © {new Date().getFullYear()} {AUTHOR}. Built with <a href="https://astro.build">Astro</a>.&nbsp;

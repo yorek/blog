@@ -10,7 +10,7 @@ const { post, prev, next, headings } = Astro.props;
 const { title, description, pubDate, updatedDate, heroImage, tags } = post.data;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
-<BaseLayout title={title} description={description} image={heroImage} crumb="Post">
+<BaseLayout title={title} description={description} image={heroImage} crumb="Post" hideRecent>
   <article class="post">
     <h1>{title}</h1>
     <div class="meta">

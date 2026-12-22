@@ -1,17 +1,23 @@
 ---
 import { getPosts, groupByTag, tagSlug } from '../lib/posts';
 
+interface Props {
+  hideRecent?: boolean;
+}
+const { hideRecent } = Astro.props;
 const posts = await getPosts();
 const recent = posts.slice(0, 10);
 const tags = groupByTag(posts).slice(0, 12);
 ---
 <aside class="panel">
-  <section>
-    <h2>Recent posts</h2>
-    <ul class="recent">
-      {recent.map((p) => <li><a href={`/post/${p.id}/`}>{p.data.title}</a></li>)}
-    </ul>
-  </section>
+  {!hideRecent && (
+    <section>
+      <h2>Recent posts</h2>
+      <ul class="recent">
+        {recent.map((p) => <li><a href={`/post/${p.id}/`}>{p.data.title}</a></li>)}
+      </ul>
+    </section>
+  )}
   {tags.length > 0 && (
     <section>
       <h2>Trending tags</h2>
