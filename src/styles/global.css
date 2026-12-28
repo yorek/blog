@@ -130,6 +130,9 @@ main { flex: 1; min-width: 0; max-width: var(--content-max); }
 .panel .recent a, .toc a { color: var(--text-muted); }
 .panel .recent a:hover, .toc a:hover { color: var(--link); }
 .toc .d3 { padding-left: 0.9rem; font-size: 0.85rem; }
+.related-posts a { color: var(--text-muted); }
+.related-posts a:hover { color: var(--link); }
+.related-posts-mobile { display: none; }
 
 /* ---------- Tags ---------- */
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -190,6 +193,7 @@ main { flex: 1; min-width: 0; max-width: var(--content-max); }
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
   .panel { display: none; }
+  .related-posts-mobile { display: block; margin-top: 2rem; }
 }
 @media (max-width: 850px) {
   .sidebar { left: 0; border-left: 0; transform: translateX(-100%); }

@@ -54,6 +54,17 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Related post embeddings
+
+Related posts are generated locally with Ollama and `nomic-embed-text:v1.5`. Start Ollama, pull the model, then refresh the committed embedding index after editing or adding published posts:
+
+```sh
+ollama pull nomic-embed-text:v1.5
+npm run embeddings:generate
+```
+
+The generator chunks cleaned post text and sends the chunks to Ollama's local API. The site build only reads `src/data/post-embeddings.json`; visitors never call Ollama. Posts with missing or stale embeddings are omitted until the index is regenerated.
+
 ## 👀 Want to learn more?
 
 Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

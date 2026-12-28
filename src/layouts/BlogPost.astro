@@ -2,11 +2,12 @@
 import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
 import Icon from '../components/Icon.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import { type Post, readingTime, tagSlug } from '../lib/posts';
 import BaseLayout from './BaseLayout.astro';
 
-interface Props { post: Post; prev?: Post; next?: Post; headings: { depth: number; slug: string; text: string }[] }
-const { post, prev, next, headings } = Astro.props;
+interface Props { post: Post; prev?: Post; next?: Post; related: Post[]; headings: { depth: number; slug: string; text: string }[] }
+const { post, prev, next, related, headings } = Astro.props;
 const { title, description, pubDate, updatedDate, heroImage, tags } = post.data;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
@@ -30,6 +31,8 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       {next ? <a href={`/post/${next.id}/`} class="newer"><small>Newer<Icon name="right" size={14} /></small>{next.data.title}</a> : <span />}
     </nav>
   </article>
+  {related.length > 0 && <div class="related-posts-mobile"><RelatedPosts posts={related} /></div>}
+  {related.length > 0 && <RelatedPosts slot="panel" posts={related} />}
   {toc.length > 1 && (
     <section slot="panel" class="toc">
       <h2>Contents</h2>

@@ -1,0 +1,12 @@
+---
+import type { Post } from '../lib/posts';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<section class="related-posts">
+  <h2>Related posts</h2>
+  <ul>
+    {posts.map((post) => <li><a href={`/post/${post.id}/`}>{post.data.title}</a></li>)}
+  </ul>
+</section>

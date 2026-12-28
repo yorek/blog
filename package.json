@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "embeddings:generate": "node scripts/generate-post-embeddings.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test"
